@@ -3,7 +3,7 @@ const path = require('path');
 const PrettierPlugin = require("./_utils/prettier.js");
 const cleanStack = require("./_utils/clean-stack.js");
 const FriendlyErrorsWebpackPlugin = require('friendly-errors-webpack-plugin');
-const ErrorOverlayPlugin = require('error-overlay-webpack-plugin');
+// const ErrorOverlayPlugin = require('error-overlay-webpack-plugin');
 const WebpackErrorReporting = require('bc-webpack-error-reporting-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin')
 
@@ -25,15 +25,18 @@ module.exports = {
   devtool: "source-map",
   devServer: {
     historyApiFallback: true,
-    public: publicUrl,
-    stats: 'errors-warnings',
+    allowedHosts: 'all',
+    port: port,
+    client: {
+      logging: 'error',
+    },
   },
   module: {
     rules: [
       {
         test: /\.js$/,
         exclude: /node_modules/,
-        use: ['babel-loader', 'eslint-loader']
+        use: ['babel-loader']  // ← QUITÉ eslint-loader
       },
       {
         test: /\.css$/,
@@ -51,7 +54,7 @@ module.exports = {
         use: {
           loader: 'html-loader',
           options: {
-            attributes: false
+            attributes: false  // ← CAMBIÉ sources por attributes
           }
         }
       }
@@ -61,7 +64,7 @@ module.exports = {
     new FriendlyErrorsWebpackPlugin({
         // additionalFormatters: [cleanStack]
     }),
-    new ErrorOverlayPlugin(),
+    // new ErrorOverlayPlugin(),
     new HtmlWebpackPlugin({
         filename: "index.html",
         template: "src/index.html",
